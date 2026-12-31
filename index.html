@@ -7,19 +7,32 @@
 <meta name="theme-color" content="#172e21">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Дедова плантация</title>
+<meta name="description" content="Весёлая ферма деда. Коси, вози, прячь от участкового. Можно звать друзей в гости.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Дедова плантация"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Дедова плантация"><meta property="og:description" content="Весёлая ферма деда. Коси, вози, прячь от участкового. Можно звать друзей в гости.">
+<meta property="og:url" content="https://filipppotor.github.io/dedova-plantaciya/"><meta property="og:image" content="https://filipppotor.github.io/dedova-plantaciya/card-1.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://filipppotor.github.io/dedova-plantaciya/card-1.jpg">
 <style>
 html,body{margin:0;height:100%;background:#172e21;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:#fff6df;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#g{position:fixed;top:0;bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
+#g{position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right)}
 canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
 .v{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#172e21;text-align:center;padding:20px}
 h1{margin:0;font-size:34px;color:#ffd45c}#b{width:min(320px,70vw);height:12px;border-radius:6px;background:#2d553f;overflow:hidden}#p{height:100%;width:0;background:#ffd45c}
 button{font:700 20px inherit;font-size:20px;font-family:inherit;color:#33261a;background:#ffd45c;border:0;border-radius:14px;padding:16px 44px}
-#r{display:none}@media (orientation:portrait) and (pointer:coarse){#r.on{display:flex}}#r button{background:#437a5c;color:#fff6df;font-size:16px;padding:12px 24px}
+#r{display:none;z-index:9;gap:3vh;background:radial-gradient(circle at 50% 38%,#d8382a,#8c1712);box-shadow:inset 0 0 0 10px #ffd45c}
+@media (orientation:portrait) and (pointer:coarse){#r{display:flex}}
+#r svg{width:min(78vw,46vh);height:auto;overflow:visible}#r .ph{transform-box:fill-box;transform-origin:center;animation:turn 2.6s cubic-bezier(.6,0,.25,1) infinite}
+#r .ar{animation:arr 2.6s linear infinite}#r h1{font-size:min(15vw,9vh);line-height:.98;text-transform:uppercase;letter-spacing:-.5px;color:#ffd45c;text-shadow:0 5px 0 #5d0d0a;animation:beat 1.3s ease-in-out infinite}
+#r p{margin:0;font-size:min(4.6vw,20px);line-height:1.35;max-width:19em}#r button{background:none;color:#ffe9c9;font-size:15px;padding:10px 20px;text-decoration:underline}
+@keyframes turn{0%,18%{transform:rotate(0)}48%,82%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@keyframes arr{0%,12%{opacity:1}45%,85%{opacity:.25}100%{opacity:1}}@keyframes beat{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#r *{animation:none!important}#r .ph{transform:rotate(-90deg)}}
 </style>
 </head>
 <body>
 <div id="g"><canvas id="c" tabindex="-1"></canvas></div>
-<div id="r" class="v"><h1>Поверни телефон боком</h1><div>Так огород виден целиком</div><button id="n">Играть так</button></div>
+<div id="r" class="v"><svg viewBox="0 0 240 240" aria-hidden="true"><g class="ar" fill="none" stroke="#ffd45c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M42 70A93 93 0 0 1 104 28"/><path d="M36 46L41 72L67 68"/><path d="M198 170A93 93 0 0 1 136 212"/><path d="M204 194L199 168L173 172"/></g>
+<g class="ph"><rect x="78" y="46" width="84" height="148" rx="15" fill="#1c2a22" stroke="#fff6df" stroke-width="7"/><rect x="88" y="60" width="64" height="120" rx="4" fill="#57b04a"/><path d="M126 60h26v120h-26z" fill="#8fd3f0"/><path d="M117 60h9v120h-9z" fill="#3e8c39"/><g transform="translate(126 120) rotate(90)"><ellipse cx="0" cy="-22" rx="24" ry="6" fill="#ffd45c"/><path d="M-12-23q0-15 12-15t12 15z" fill="#ffd45c"/><circle cy="-10" r="11" fill="#f0c39a"/><path d="M-11-8q0 18 11 18t11-18q-11 6-22 0z" fill="#fff"/><circle cx="-4" cy="-13" r="1.8" fill="#222"/><circle cx="4" cy="-13" r="1.8" fill="#222"/></g><circle cx="120" cy="187" r="3" fill="#fff6df"/></g></svg>
+<h1>Поверни телефон!</h1><p>Дед не помещается стоймя. Если экран не крутится, выключи блокировку поворота.</p><button id="n">Всё равно играть так</button></div>
 <div id="l" class="v"><h1>Дедова плантация</h1><div id="t">Дед обувает калоши...</div><div id="b"><div id="p"></div></div></div>
 <script>
 // игра хозяина не должна замирать, когда он переключился на другую вкладку: кадры тикает отдельный таймер
@@ -29,16 +42,22 @@ window.cancelAnimationFrame=function(k){var o=p.get(k);if(o){p.delete(k);can(o.r
 var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},60)'])));
 w.onmessage=function(){if(!document.hidden)return;var a=Array.from(p.values());p.clear();a.forEach(function(o){can(o.r);o.cb(performance.now())})}}catch(x){}})();
 </script>
+<script>
+// внутри Телеграма: данные из хвоста адреса прочитает его скрипт, игре остаётся чистый адрес и код друга
+window.dedReady=new Promise(function(ok){if(!/tgWebApp/.test(location.hash+location.search))return ok();var s=document.createElement('script'),done=function(){try{var w=window.Telegram&&Telegram.WebApp;if(w&&w.platform&&w.platform!='unknown'){window.dedTg=w;w.ready();w.expand();try{w.setHeaderColor('#172e21');w.setBackgroundColor('#172e21')}catch(x){}if(w.isVersionAtLeast('6.2'))w.enableClosingConfirmation();if(w.isVersionAtLeast('7.7'))w.disableVerticalSwipes()}
+var m=/tgWebAppStartParam=([A-Za-z0-9]{8})/.exec(location.search+'&'+decodeURIComponent(location.hash));history.replaceState(null,'',location.pathname+(m?'?k='+m[1]:''))}catch(x){}ok()};
+s.src='https://telegram.org/js/telegram-web-app.js';s.onload=s.onerror=done;setTimeout(done,4000);document.head.appendChild(s)});
+</script>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
-<script src="Build/BuildWeb.loader.js?v=d1a4aee5"></script>
+<script src="Build/BuildWeb.loader.js?v=84eb096f"></script>
 <script>
 var $=function(i){return document.getElementById(i)},c=$('c'),touch=matchMedia('(pointer:coarse)').matches;
-window.dedFull=function(){try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen();return}var q=(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(q&&q.then)q.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}catch(x){}};
+window.dedFull=function(){var w=window.dedTg;if(w&&w.isVersionAtLeast('8.0')){try{w.isFullscreen?w.exitFullscreen():w.requestFullscreen()}catch(x){}return}try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen();return}var q=(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(q&&q.then)q.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}catch(x){}};
 ['touchstart','touchmove','touchend'].forEach(function(n){c.addEventListener(n,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
 addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('gesturestart',function(e){e.preventDefault()});
 $('n').onclick=function(){$('r').remove()};
-createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=d1a4aee5",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=d1a4aee5",codeUrl:"Build/BuildWeb.wasm.unityweb?v=d1a4aee5",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'}).then(function(){
-var go=function(){$('l').remove();if($('r'))$('r').className='v on';c.focus()};
+dedReady.then(function(){return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=84eb096f",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=84eb096f",codeUrl:"Build/BuildWeb.wasm.unityweb?v=84eb096f",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(){
+var go=function(){$('l').remove();c.focus()};
 if(!touch){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,400)})});return}$('b').remove();$('t').textContent='Лучше в наушниках: дед разговаривает';var b=document.createElement('button');b.textContent='Играть';b.onclick=function(){window.dedFull();go()};$('l').appendChild(b)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
 </body>
