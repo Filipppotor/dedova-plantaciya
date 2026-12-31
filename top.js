@@ -18,7 +18,7 @@ function Peer(url){var p=this;p.url=url;p.up=false;p.stop=false;p.open()}
 Peer.prototype.open=function(){var p=this,w;if(p.stop)return;try{w=new WebSocket(p.url,['mqtt'])}catch(x){setTimeout(function(){p.open()},12000);return}p.w=w;w.binaryType='arraybuffer';var buf=new Uint8Array(0);
 w.onopen=function(){w.send(pack(16,str('MQTT').concat([4,2,0,180],str('dt'+rid(8)))))};
 w.onmessage=function(e){var a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;for(;;){var n=0,m=1,i=1,ok=false;while(i<buf.length&&i<5){n+=(buf[i]&127)*m;m*=128;if(!(buf[i++]&128)){ok=true;break}}if(!ok||buf.length<i+n)return;if(n>8192){w.close();return}var t=buf[0],q=buf.slice(i,i+n);buf=buf.slice(i+n);
-if(t===32){if(q[1]===0){p.up=true;p.sub();hello()}}else if((t&240)===48){var tl=q[0]*256+q[1];try{got(D.decode(q.slice(2,2+tl)),D.decode(q.slice(2+tl)))}catch(x){}}}};
+if(t===32){if(q[1]===0){p.up=true;p.sub();hello();setTimeout(draw,1500)}}else if((t&240)===48){var tl=q[0]*256+q[1];try{got(D.decode(q.slice(2,2+tl)),D.decode(q.slice(2+tl)))}catch(x){}}}};
 w.onclose=function(){p.up=false;clearInterval(p.t);status();setTimeout(function(){p.open()},8000+Math.random()*4000)};clearInterval(p.t);p.t=setInterval(function(){if(p.up&&w.readyState===1)w.send(new Uint8Array([192,0]))},50000)};
 Peer.prototype.sub=function(){var b=[0,1];['g/+','p','k/'+ID].forEach(function(t){b=b.concat(str(ROOT+t),[0])});b=b.concat(str(ROOT+'w'),[0]);this.w.send(pack(130,b));status()};
 Peer.prototype.pub=function(t,s,keep){if(this.up&&this.w.readyState===1)this.w.send(pack(keep?49:48,str(ROOT+t).concat(Array.from(E.encode(s)))))};
