@@ -29,9 +29,9 @@ window.dedFull=function(){try{var d=document,e=d.documentElement;if(d.fullscreen
 ['touchstart','touchmove','touchend'].forEach(function(n){c.addEventListener(n,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
 addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('gesturestart',function(e){e.preventDefault()});
 $('n').onclick=function(){$('r').remove()};
-createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=913be629",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=913be629",codeUrl:"Build/BuildWeb.wasm.unityweb?v=913be629",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%'}).then(function(){
+createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=913be629",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=913be629",codeUrl:"Build/BuildWeb.wasm.unityweb?v=913be629",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'}).then(function(){
 var go=function(){$('l').remove();if($('r'))$('r').className='v on';c.focus()};
-if(!touch){go();return}$('b').remove();$('t').textContent='Лучше в наушниках: дед разговаривает';var b=document.createElement('button');b.textContent='Играть';b.onclick=function(){window.dedFull();go()};$('l').appendChild(b)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
+if(!touch){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,400)})});return}$('b').remove();$('t').textContent='Лучше в наушниках: дед разговаривает';var b=document.createElement('button');b.textContent='Играть';b.onclick=function(){window.dedFull();go()};$('l').appendChild(b)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
 </body>
 </html>
