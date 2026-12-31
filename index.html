@@ -22,14 +22,14 @@ button{font:700 20px inherit;font-size:20px;font-family:inherit;color:#33261a;ba
 <div id="r" class="v"><h1>Поверни телефон боком</h1><div>Так огород виден целиком</div><button id="n">Играть так</button></div>
 <div id="l" class="v"><h1>Дедова плантация</h1><div id="t">Дед обувает калоши...</div><div id="b"><div id="p"></div></div></div>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
-<script src="Build/BuildWeb.loader.js"></script>
+<script src="Build/BuildWeb.loader.js?v=c5e7534a"></script>
 <script>
 var $=function(i){return document.getElementById(i)},c=$('c'),touch=matchMedia('(pointer:coarse)').matches;
 window.dedFull=function(){try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen();return}var q=(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(q&&q.then)q.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}catch(x){}};
 ['touchstart','touchmove','touchend'].forEach(function(n){c.addEventListener(n,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
 addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('gesturestart',function(e){e.preventDefault()});
 $('n').onclick=function(){$('r').remove()};
-createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb",frameworkUrl:"Build/BuildWeb.framework.js.unityweb",codeUrl:"Build/BuildWeb.wasm.unityweb",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%'}).then(function(){
+createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=c5e7534a",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=c5e7534a",codeUrl:"Build/BuildWeb.wasm.unityweb?v=c5e7534a",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%'}).then(function(){
 var go=function(){$('l').remove();if($('r'))$('r').className='v on';c.focus()};
 if(!touch){go();return}$('b').remove();$('t').textContent='Лучше в наушниках: дед разговаривает';var b=document.createElement('button');b.textContent='Играть';b.onclick=function(){window.dedFull();go()};$('l').appendChild(b)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
