@@ -21,6 +21,14 @@ button{font:700 20px inherit;font-size:20px;font-family:inherit;color:#33261a;ba
 <div id="g"><canvas id="c" tabindex="-1"></canvas></div>
 <div id="r" class="v"><h1>Поверни телефон боком</h1><div>Так огород виден целиком</div><button id="n">Играть так</button></div>
 <div id="l" class="v"><h1>Дедова плантация</h1><div id="t">Дед обувает калоши...</div><div id="b"><div id="p"></div></div></div>
+<script>
+// игра хозяина не должна замирать, когда он переключился на другую вкладку: кадры тикает отдельный таймер
+(function(){try{var raf=window.requestAnimationFrame.bind(window),can=window.cancelAnimationFrame.bind(window),p=new Map(),id=0;
+window.requestAnimationFrame=function(cb){var k=++id,o={cb:cb};p.set(k,o);o.r=raf(function(t){if(p.delete(k))cb(t)});return k};
+window.cancelAnimationFrame=function(k){var o=p.get(k);if(o){p.delete(k);can(o.r)}};
+var w=new Worker(URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},60)'])));
+w.onmessage=function(){if(!document.hidden)return;var a=Array.from(p.values());p.clear();a.forEach(function(o){can(o.r);o.cb(performance.now())})}}catch(x){}})();
+</script>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
 <script src="Build/BuildWeb.loader.js?v=913be629"></script>
 <script>
