@@ -56,7 +56,7 @@ w.onmessage=function(){if(!document.hidden)return;var a=Array.from(p.values());p
 <script>
 // внутри Телеграма: данные из хвоста адреса прочитает его скрипт, игре остаётся чистый адрес и код друга
 window.dedReady=new Promise(function(ok){if(!/tgWebApp/.test(location.hash+location.search))return ok();var s=document.createElement('script'),done=function(){try{var w=window.Telegram&&Telegram.WebApp;if(w&&w.platform&&w.platform!='unknown'){window.dedTg=w;w.ready();w.expand();try{w.setHeaderColor('#172e21');w.setBackgroundColor('#172e21')}catch(x){}if(w.isVersionAtLeast('6.2'))w.enableClosingConfirmation();if(w.isVersionAtLeast('7.7'))w.disableVerticalSwipes()}
-var m=/tgWebAppStartParam=([A-Za-z0-9]{8})/.exec(location.search+'&'+decodeURIComponent(location.hash));history.replaceState(null,'',location.pathname+(m?'?k='+m[1]:''))}catch(x){}ok()};
+var m=/tgWebAppStartParam=([A-Za-z0-9]{8})/.exec(location.search+'&'+decodeURIComponent(location.hash));history.replaceState(null,'',location.pathname+(m?'?k='+m[1]:location.search))}catch(x){}ok()};
 s.src='https://telegram.org/js/telegram-web-app.js';s.onload=s.onerror=done;setTimeout(done,4000);document.head.appendChild(s)});
 </script>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
