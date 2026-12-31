@@ -60,7 +60,7 @@ var m=/tgWebAppStartParam=([A-Za-z0-9]{8})/.exec(location.search+'&'+decodeURICo
 s.src='https://telegram.org/js/telegram-web-app.js';s.onload=s.onerror=done;setTimeout(done,4000);document.head.appendChild(s)});
 </script>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
-<script src="Build/BuildWeb.loader.js?v=07cde36f"></script>
+<script src="Build/BuildWeb.loader.js?v=cdefbd49"></script>
 <script>
 var $=function(i){return document.getElementById(i)},c=$('c'),touch=matchMedia('(pointer:coarse)').matches;
 window.dedFull=function(){var w=window.dedTg;if(w&&w.isVersionAtLeast('8.0')){try{w.isFullscreen?w.exitFullscreen():w.requestFullscreen()}catch(x){}return}try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen();return}var q=(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(q&&q.then)q.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}catch(x){}};
@@ -68,7 +68,7 @@ window.dedFull=function(){var w=window.dedTg;if(w&&w.isVersionAtLeast('8.0')){tr
 addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('gesturestart',function(e){e.preventDefault()});
 $('n').onclick=function(){$('r').remove()};
 // стартовое меню: игра грузится за ним
-var GATE=false,APP='https://t.me/dedova_plantaciya_bot/play',U=null,want=false,code='',guest=/[?&]k=[A-Za-z0-9]{8}/.test(location.search);
+var GATE=true,APP='https://t.me/dedova_plantaciya_bot/play',U=null,want=false,code='',guest=/[?&]k=[A-Za-z0-9]{8}/.test(location.search);
 function share(k){var u=APP+(k?'?startapp='+k:''),t=k?'Заходи ко мне на огород, поможешь деду. Код калитки: '+k:'Дедова плантация: коси, вози и прячь от участкового',l='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);var w=window.dedTg;if(w&&w.openTelegramLink)w.openTelegramLink(l);else if(touch&&navigator.share)navigator.share({title:'Дедова плантация',text:t,url:u}).catch(function(){});else window.open(l,'_blank')}
 // кнопка «Скопировать ссылку» внутри игры в Телеграме сразу спрашивает, кому отправить
 try{var cb=navigator.clipboard,wr=cb.writeText.bind(cb);cb.writeText=function(t){var m=/[?]k=([A-Z0-9]{8})/.exec(t);if(m&&window.dedTg){share(m[1]);t=APP+'?startapp='+m[1]}return wr(t)}}catch(x){}
@@ -80,7 +80,7 @@ else{$('cd').remove&&$('cd').remove();$('b4').hidden=true;$('q2').textContent='�
 var FR=/[?&]friend=1/.test(location.search);if(FR)$('b2').onclick();
 $('b4').onclick=function(){share(code)};$('b5').onclick=start;$('b6').onclick=function(){code='';$('m2').hidden=true;$('m1').hidden=false};
 dedReady.then(function(){guest=guest||/[?&]k=[A-Za-z0-9]{8}/.test(location.search);if(guest){$('h').textContent='Тебя зовут на огород';$('q').textContent='Друг открыл калитку. Заходи помогать: за каждое дело капает монета на твой огород.';$('b1').textContent='Зайти помочь';$('b2').hidden=true}
-return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=07cde36f",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=07cde36f",codeUrl:"Build/BuildWeb.wasm.unityweb?v=07cde36f",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(u){U=u;$('b').remove();$('t').textContent=touch?'Готово. Лучше в наушниках: дед разговаривает':'Готово, дед ждёт';if(want)setTimeout(go,300)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
+return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=cdefbd49",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=cdefbd49",codeUrl:"Build/BuildWeb.wasm.unityweb?v=cdefbd49",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(u){U=u;$('b').remove();$('t').textContent=touch?'Готово. Лучше в наушниках: дед разговаривает':'Готово, дед ждёт';if(want)setTimeout(go,300)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
 </body>
 </html>
