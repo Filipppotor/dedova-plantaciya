@@ -57,7 +57,7 @@ window.dedFull=function(){var w=window.dedTg;if(w&&w.isVersionAtLeast('8.0')){tr
 addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener('gesturestart',function(e){e.preventDefault()});
 $('n').onclick=function(){$('r').remove()};
 dedReady.then(function(){return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=84eb096f",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=84eb096f",codeUrl:"Build/BuildWeb.wasm.unityweb?v=84eb096f",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(){
-var go=function(){$('l').remove();c.focus()};
+var go=function(){$('l').remove();if(!touch&&window.dedTg&&!dedTg.isFullscreen)window.dedFull();c.focus()};
 if(!touch){requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(go,400)})});return}$('b').remove();$('t').textContent='Лучше в наушниках: дед разговаривает';var b=document.createElement('button');b.textContent='Играть';b.onclick=function(){window.dedFull();go()};$('l').appendChild(b)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
 </body>
