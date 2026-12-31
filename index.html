@@ -34,6 +34,15 @@ button{font:700 20px inherit;font-size:20px;font-family:inherit;color:#33261a;ba
 #l [hidden]{display:none!important}
 @media (max-height:430px){#l{gap:7px;padding-top:10px;padding-bottom:10px}#l h1{font-size:33px;max-width:none}#l button{padding:10px 18px;font-size:17px}#l button.s{font-size:16px}#l .c{font-size:30px;padding:8px 14px}#l .k{gap:8px;margin-top:2px}}
 @media (orientation:portrait){#l{justify-content:flex-end;padding:0 24px max(28px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#10261b 0,#10261bf0 44%,#10261b00 72%),url(menu.jpg) 74% 0/auto 74% no-repeat #10261b}#l h1{font-size:min(13.5vw,64px)}#l .k,#l .f{width:100%;max-width:420px}}
+#o{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:#0b1c13d9}#o[hidden],#kn[hidden],#ts[hidden],#o [hidden]{display:none!important}
+#o>div{display:flex;flex-direction:column;width:min(640px,100%);height:min(680px,100%);box-sizing:border-box;background:#fff2d2;color:#33261a;border-radius:18px;padding:18px max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));overflow:hidden}
+#o .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}#o h2{margin:0;font-size:25px;flex:1}#o button,#kn button{font-size:16px;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer;background:#437a5c;color:#fff6df}#o button.x{background:#7d715b}#o button.a,#kn button.a{background:#dc3f2c}#o .tb button{padding:8px 14px;background:#e6d5ab;color:#33261a}#o .tb button.on{background:#ffd45c}
+#o .tb{display:flex;gap:8px;margin-bottom:8px;align-items:center}#o .tb span{margin-left:auto;font-size:14px;color:#6b5d48}#ls{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;margin:0 -6px;padding:0 6px}
+.rw{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #e3d3ab}.rw.me{background:#ffe59a;border-radius:10px;border-color:transparent}.rw b{font-size:18px;text-align:center}.rw .n{min-width:0;font-weight:700;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rw small{display:block;font-weight:400;font-size:13px;color:#6b5d48;overflow:hidden;text-overflow:ellipsis}.rw i{font-style:normal;font-weight:700;font-size:17px}.dt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3fae3a;margin-right:6px}
+#o .jn{display:flex;gap:8px;align-items:center;padding-top:10px;border-top:2px solid #e3d3ab;margin-top:6px;flex-wrap:wrap}#o input{flex:1;min-width:120px;font:700 17px "Trebuchet MS",sans-serif;padding:10px 12px;border:2px solid #cdb98a;border-radius:10px;background:#fff;color:#33261a;-webkit-user-select:text;user-select:text}#o .jn small{flex-basis:100%;font-size:13px;color:#6b5d48}#o .em{padding:26px 10px;text-align:center;color:#6b5d48;font-size:16px}
+#o a{color:#6b5d48;font-size:13px;text-decoration:underline;cursor:pointer}#kn{position:fixed;z-index:8;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,92vw);box-sizing:border-box;background:#fff2d2;color:#33261a;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px #000a;border:4px solid #ffd45c}#kn p{margin:0 0 10px;font-size:17px;font-weight:700}#kn div{display:flex;gap:8px}#kn button{flex:1}
+#ts{position:fixed;z-index:8;left:50%;top:64px;transform:translateX(-50%);max-width:88vw;background:#fffaf0;color:#33261a;border-radius:14px;padding:10px 18px;font-weight:700;font-size:16px;text-align:center;box-shadow:0 6px 18px #0008;pointer-events:none}
+@media (max-height:430px){#o>div{height:100%;border-radius:0;padding-top:8px;padding-bottom:8px}#o .hd{margin-bottom:4px}#o h2{font-size:20px}.rw{padding:5px 6px}#l #b7{padding:8px 18px}#l #m1 #q{display:none}}
 </style>
 </head>
 <body>
@@ -42,9 +51,13 @@ button{font:700 20px inherit;font-size:20px;font-family:inherit;color:#33261a;ba
 <g class="ph"><rect x="78" y="46" width="84" height="148" rx="15" fill="#1c2a22" stroke="#fff6df" stroke-width="7"/><rect x="88" y="60" width="64" height="120" rx="4" fill="#57b04a"/><path d="M126 60h26v120h-26z" fill="#8fd3f0"/><path d="M117 60h9v120h-9z" fill="#3e8c39"/><g transform="translate(126 120) rotate(90)"><ellipse cx="0" cy="-22" rx="24" ry="6" fill="#ffd45c"/><path d="M-12-23q0-15 12-15t12 15z" fill="#ffd45c"/><circle cy="-10" r="11" fill="#f0c39a"/><path d="M-11-8q0 18 11 18t11-18q-11 6-22 0z" fill="#fff"/><circle cx="-4" cy="-13" r="1.8" fill="#222"/><circle cx="4" cy="-13" r="1.8" fill="#222"/></g><circle cx="120" cy="187" r="3" fill="#fff6df"/></g></svg>
 <h1>Поверни телефон!</h1><p>Дед не помещается стоймя. Если экран не крутится, выключи блокировку поворота.</p><button id="n">Всё равно играть так</button></div>
 <div id="l" class="v"><h1 id="h">Дедова плантация</h1>
-<div id="m1"><p id="q">Коси, вози, поливай. Едет участковый: прячь всё под помидоры!</p><div class="k"><button id="b1">Играть</button><button id="b2" class="s">Играть с другом</button><button id="b3" class="s">Позвать друзей в игру</button></div></div>
+<div id="m1"><p id="q">Коси, вози, поливай. Едет участковый: прячь всё под помидоры!</p><div class="k"><button id="b1">Играть</button><button id="b2" class="s">Играть с другом</button><button id="b3" class="s">Позвать друзей в игру</button><button id="b7" class="s">Рейтинг садовников</button></div></div>
 <div id="m2" hidden><p id="q2"></p><div class="c" id="cd" style="margin-top:10px"></div><div class="k"><button id="b4">Отправить код другу</button><button id="b5" class="s">Открыть калитку</button><button id="b6" class="s">Назад</button></div></div>
 <div class="f"><span id="t">Дед обувает калоши...</span><div id="b"><div id="p"></div></div></div></div>
+<div id="o" hidden><div><div class="hd"><h2>Садовники</h2><button id="ox" class="x">Закрыть</button></div>
+<div class="tb"><button id="t1" class="on">Рейтинг</button><button id="t2">Сейчас в игре</button><span id="st"></span></div><div id="ls"></div>
+<div class="jn" id="jn"><input id="nm" maxlength="14" placeholder="Как тебя записать?" autocomplete="off"><button id="ok" class="a">Записаться</button><small>Твоё имя, доход и огород увидят все, кто открыл игру.</small></div><div class="jn" id="jm" hidden><small>Ты в списке как <b id="mn"></b>. <a id="rn">Сменить имя</a> &nbsp; <a id="rm">Убрать меня</a></small></div></div></div>
+<div id="kn" hidden><p id="kp"></p><div><button id="ky" class="a">Впустить</button><button id="kx">Не сейчас</button></div></div><div id="ts" hidden></div>
 <script>
 // игра хозяина не должна замирать, когда он переключился на другую вкладку: кадры тикает отдельный таймер
 (function(){try{var raf=window.requestAnimationFrame.bind(window),can=window.cancelAnimationFrame.bind(window),p=new Map(),id=0;
@@ -59,8 +72,9 @@ window.dedReady=new Promise(function(ok){if(!/tgWebApp/.test(location.hash+locat
 var m=/tgWebAppStartParam=([A-Za-z0-9]{8})/.exec(location.search+'&'+decodeURIComponent(location.hash));history.replaceState(null,'',location.pathname+(m?'?k='+m[1]:location.search))}catch(x){}ok()};
 s.src='https://telegram.org/js/telegram-web-app.js';s.onload=s.onerror=done;setTimeout(done,4000);document.head.appendChild(s)});
 </script>
+<script>['keydown','keyup','keypress'].forEach(function(n){window.addEventListener(n,function(e){if(e.target&&e.target.id==='nm'){e.stopImmediatePropagation();if(n==='keydown'&&e.key==='Enter')document.getElementById('ok').click()}},true)})</script>
 <script>try{delete WebAssembly.promising;delete WebAssembly.Suspending;if(WebAssembly.promising)WebAssembly.promising=undefined}catch(x){}</script>
-<script src="Build/BuildWeb.loader.js?v=cdefbd49"></script>
+<script src="Build/BuildWeb.loader.js?v=34b8f1ec"></script>
 <script>
 var $=function(i){return document.getElementById(i)},c=$('c'),touch=matchMedia('(pointer:coarse)').matches;
 window.dedFull=function(){var w=window.dedTg;if(w&&w.isVersionAtLeast('8.0')){try{w.isFullscreen?w.exitFullscreen():w.requestFullscreen()}catch(x){}return}try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen();return}var q=(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);if(q&&q.then)q.then(function(){if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}).catch(function(){})}catch(x){}};
@@ -69,18 +83,20 @@ addEventListener('contextmenu',function(e){e.preventDefault()});addEventListener
 $('n').onclick=function(){$('r').remove()};
 // стартовое меню: игра грузится за ним
 var GATE=true,APP='https://t.me/dedova_plantaciya_bot/play',U=null,want=false,code='',guest=/[?&]k=[A-Za-z0-9]{8}/.test(location.search);
+function newCode(){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='A';crypto.getRandomValues(new Uint8Array(7)).forEach(function(x){s+=A[x%A.length]});return s}
 function share(k){var u=APP+(k?'?startapp='+k:''),t=k?'Заходи ко мне на огород, поможешь деду. Код калитки: '+k:'Дедова плантация: коси, вози и прячь от участкового',l='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(t);var w=window.dedTg;if(w&&w.openTelegramLink)w.openTelegramLink(l);else if(touch&&navigator.share)navigator.share({title:'Дедова плантация',text:t,url:u}).catch(function(){});else window.open(l,'_blank')}
 // кнопка «Скопировать ссылку» внутри игры в Телеграме сразу спрашивает, кому отправить
 try{var cb=navigator.clipboard,wr=cb.writeText.bind(cb);cb.writeText=function(t){var m=/[?]k=([A-Z0-9]{8})/.exec(t);if(m&&window.dedTg){share(m[1]);t=APP+'?startapp='+m[1]}return wr(t)}}catch(x){}
-function go(){$('l').remove();c.focus();if(code)U.SendMessage('Game','Gate',code)}
+function go(){$('l').remove();c.focus();if(code)U.SendMessage('Game','Gate',code);if(window.dedGo)dedGo()}
 function start(){if(want)return;want=true;document.body.className='play';if(touch||window.dedTg&&!dedTg.isFullscreen)window.dedFull();if(U)go();else{$('m1').hidden=$('m2').hidden=true;$('t').style.fontSize='18px'}}
 $('b1').onclick=start;$('b3').onclick=function(){share('')};
-$('b2').onclick=function(){$('m1').hidden=true;$('m2').hidden=false;if(GATE){if(!code){var A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(7));code='A';r.forEach(function(x){code+=A[x%A.length]})}$('cd').textContent=code.slice(0,4)+' '+code.slice(4);$('q2').textContent='Отправь код другу и открой калитку. Он придёт косить и поливать вместе с тобой.'}
+$('b2').onclick=function(){$('m1').hidden=true;$('m2').hidden=false;if(GATE){if(!code){code=newCode()}$('cd').textContent=code.slice(0,4)+' '+code.slice(4);$('q2').textContent='Отправь код другу и открой калитку. Он придёт косить и поливать вместе с тобой.'}
 else{$('cd').remove&&$('cd').remove();$('b4').hidden=true;$('q2').textContent='В игре нажми сверху «Друзья», потом «Открыть калитку» и «Скопировать ссылку». Отправь её другу, и он придёт помогать.';$('b5').textContent='В игру'}};
 var FR=/[?&]friend=1/.test(location.search);if(FR)$('b2').onclick();
-$('b4').onclick=function(){share(code)};$('b5').onclick=start;$('b6').onclick=function(){code='';$('m2').hidden=true;$('m1').hidden=false};
-dedReady.then(function(){guest=guest||/[?&]k=[A-Za-z0-9]{8}/.test(location.search);if(guest){$('h').textContent='Тебя зовут на огород';$('q').textContent='Друг открыл калитку. Заходи помогать: за каждое дело капает монета на твой огород.';$('b1').textContent='Зайти помочь';$('b2').hidden=true}
-return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=cdefbd49",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=cdefbd49",codeUrl:"Build/BuildWeb.wasm.unityweb?v=cdefbd49",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(u){U=u;$('b').remove();$('t').textContent=touch?'Готово. Лучше в наушниках: дед разговаривает':'Готово, дед ждёт';if(want)setTimeout(go,300)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
+$('b7').onclick=function(){dedTop(true)};$('b4').onclick=function(){share(code)};$('b5').onclick=start;$('b6').onclick=function(){code='';$('m2').hidden=true;$('m1').hidden=false};
+dedReady.then(function(){guest=guest||/[?&]k=[A-Za-z0-9]{8}/.test(location.search);if(guest){$('h').textContent='Тебя зовут на огород';$('q').textContent='Друг открыл калитку. Заходи помогать: за каждое дело капает монета на твой огород.';$('b1').textContent='Зайти помочь';$('b2').hidden=$('b7').hidden=true}
+return createUnityInstance(c,{dataUrl:"Build/BuildWeb.data.unityweb?v=34b8f1ec",frameworkUrl:"Build/BuildWeb.framework.js.unityweb?v=34b8f1ec",codeUrl:"Build/BuildWeb.wasm.unityweb?v=34b8f1ec",streamingAssetsUrl:"StreamingAssets",companyName:"Fil",productName:"Dedova Plantaciya",productVersion:"1",devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5)},function(v){$('p').style.width=v*100+'%';if(v>.85)$('t').textContent='Раскрашиваю огород, ещё пара секунд...'})}).then(function(u){U=u;$('b').remove();$('t').textContent=touch?'Готово. Лучше в наушниках: дед разговаривает':'Готово, дед ждёт';if(want)setTimeout(go,300)}).catch(function(m){$('t').textContent='Не запустилось: '+m});
 </script>
+<script src="top.js?v=7cfdfd66"></script>
 </body>
 </html>
