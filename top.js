@@ -5,7 +5,7 @@ var ROOT='dedova-plantaciya/r1/',URLS=window.dedBrokers||['wss://broker.hivemq.c
 var LS={get:function(k){try{return localStorage.getItem('ded-top-'+k)||''}catch(x){return ''}},set:function(k,v){try{localStorage.setItem('ded-top-'+k,v)}catch(x){}}};
 function rid(n){return Array.from(crypto.getRandomValues(new Uint8Array(n))).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
 var ID=LS.get('id');if(!/^[a-f0-9]{12}$/.test(ID)){ID=rid(6);LS.set('id',ID)}
-var name=LS.get('name'),A={},P={},card=null,sent='',sentT=0,playing=false,gate='',open_=false,onlyOn=false,peek=null,pend=null,peers=[],seen={},knock=null,mute={},ask=null,left=false;
+var name=LS.get('name'),nick=LS.get('nick')||name,A={},P={},card=null,sent='',sentT=0,playing=false,gate='',open_=false,onlyOn=false,peek=null,pend=null,peers=[],seen={},knock=null,mute={},ask=null,left=false;
 function now(){return Math.floor(Date.now()/1000)}
 function clean(s){return String(s==null?'':s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\s+/g,' ').trim().slice(0,14)}
 function num(v,m){v=Math.floor(Number(v));return v>=0&&v<=m?v:0}
@@ -53,7 +53,8 @@ $('ky').onclick=function(){var o=ask;shut();if(!o||!U)return;var cd=gate&&gate!=
 function show(i){var a=A[i];if(!a)return;peek={i:i,n:a.n,c:a.c};U.SendMessage('Game','Peek',a.n+'\n'+a.c);mark()}
 function mark(){if(peek&&U)U.SendMessage('Game','PeekOnline',on(peek.i)?'1':'0')}
 function look(i){close_();if(playing)show(i);else{pend=i;start()}}
-window.dedGo=function(){playing=true;if(name){link();beat()}if(pend){var i=pend;pend=null;setTimeout(function(){show(i)},300)}};
+window.dedName=function(){return nick};window.dedTgName=function(){var u=window.dedTg&&dedTg.initDataUnsafe&&dedTg.initDataUnsafe.user;return clean(u&&u.first_name)};window.dedSetName=function(n,rated){n=clean(n);if(!n)return false;nick=n;LS.set('nick',n);if(rated){name=n;left=false;LS.set('name',n)}return true};
+window.dedGo=function(){playing=true;if(nick&&U)U.SendMessage('Game','SetName',nick);if(name){link();beat()}if(pend){var i=pend;pend=null;setTimeout(function(){show(i)},300)}};
 window.dedOut=function(k,d){if(k==='save'){var a=d.split('\n');card={s:num(a[0],1e9),b:num(a[1],1e9),c:a[2]};push()}else if(k==='gate')gate=d;else if(k==='top')dedTop();else if(k==='home')peek=null;else if(k==='knock')doKnock()};
 setInterval(function(){beat();mark();if(open_)draw()},25000);
 
@@ -65,9 +66,9 @@ var dq=0;function draw(){if(!open_||dq)return;dq=setTimeout(function(){dq=0;pain
 function paint(){status();var L=Object.keys(A).map(function(i){return A[i]}).sort(function(a,b){return b.s-a.s||b.b-a.b||(a.i<b.i?-1:1)}),box=$('ls'),y=box.scrollTop,shown=0;box.textContent='';
 L.forEach(function(a,k){var me=a.i===ID,o=me?playing:on(a.i);if(onlyOn&&!o||k>=100&&!me)return;shown++;var r=el('div','rw'+(me?' me':'')),n=el('div','n');if(o)n.appendChild(el('span','dt'));n.appendChild(document.createTextNode(a.n+(me?' (ты)':'')));var f=a.c.split('|');n.appendChild(el('small','',(f[4]==='1'?'Дед на Луне, ':'')+'кустов '+a.b+', '+(['6 грядок','20 грядок','40 грядок','60 грядок'][f[2]]||'')));r.appendChild(el('b','',k+1));r.appendChild(n);r.appendChild(el('i','',a.s.toLocaleString('ru-RU')));if(me)r.appendChild(el('span'));else{var b=el('button','','Смотреть');b.onclick=function(){look(a.i)};r.appendChild(b)}box.appendChild(r)});
 if(!shown)box.appendChild(el('div','em',!live()?'Ищу садовников...':onlyOn?'Сейчас никто не играет. Позови друзей!':'Пока никого. Запишись первым!'));box.scrollTop=y;$('jn').hidden=!!name&&!ren;$('jm').hidden=!name||ren;$('mn').textContent=name}
-var ren=false;window.dedTop=function(){open_=true;ren=false;$('o').hidden=false;link();pub('w',{i:ID});if(!$('nm').value){var u=window.dedTg&&dedTg.initDataUnsafe&&dedTg.initDataUnsafe.user;$('nm').value=name||clean(u&&u.first_name)}paint()};
+var ren=false;window.dedTop=function(){open_=true;ren=false;$('o').hidden=false;link();pub('w',{i:ID});if(!$('nm').value){$('nm').value=nick||dedTgName()}paint()};
 function close_(){open_=false;$('o').hidden=true;if(playing)c.focus()}
 $('ox').onclick=close_;$('o').onclick=function(e){if(e.target===$('o'))close_()};$('t1').onclick=function(){onlyOn=false;this.className='on';$('t2').className='';paint()};$('t2').onclick=function(){onlyOn=true;this.className='on';$('t1').className='';pub('w',{i:ID});paint()};
-$('ok').onclick=function(){var n=clean($('nm').value);if(!n){$('nm').focus();return}name=n;left=false;ren=false;LS.set('name',n);$('nm').blur();if(U)U.SendMessage('Game','SetName',n);sentT=0;sent='';push();beat();if(!card)say('Записал! Огород появится в списке, когда начнёшь играть');paint()};
+$('ok').onclick=function(){var n=clean($('nm').value);if(!n){$('nm').focus();return}name=nick=n;left=false;ren=false;LS.set('name',n);LS.set('nick',n);$('nm').blur();if(U)U.SendMessage('Game','SetName',n);sentT=0;sent='';push();beat();if(!card)say('Записал! Огород появится в списке, когда начнёшь играть');paint()};
 $('rn').onclick=function(){ren=true;$('nm').value=name;paint();$('nm').focus()};$('rm').onclick=function(){left=true;name='';LS.set('name','');delete A[ID];pub('g/'+ID,'',true);say('Убрал тебя из списка');paint()};
 })();
