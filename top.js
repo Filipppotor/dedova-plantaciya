@@ -4,7 +4,9 @@
 var ROOT='dedova-plantaciya/r1/',URLS=window.dedBrokers||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'],$=function(i){return document.getElementById(i)},E=new TextEncoder(),D=new TextDecoder();
 var LS={get:function(k){try{return localStorage.getItem('ded-top-'+k)||''}catch(x){return ''}},set:function(k,v){try{localStorage.setItem('ded-top-'+k,v)}catch(x){}}};
 function rid(n){return Array.from(crypto.getRandomValues(new Uint8Array(n))).map(function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
-var ID=LS.get('id');if(!/^[a-f0-9]{12}$/.test(ID)){ID=rid(6);LS.set('id',ID)}
+// пустые двойники, убранные хозяином игры: их имя снова свободно
+var DROP={'06b905db77f4':1};try{var da=JSON.parse(LS.get('acc')||'null');if(da&&DROP[da.i])['acc','nick','name','id','t'].forEach(function(k){LS.set(k,'')})}catch(x){}
+var ID=LS.get('id');if(DROP[ID])ID='';if(!/^[a-f0-9]{12}$/.test(ID)){ID=rid(6);LS.set('id',ID)}
 var acc=null;try{acc=JSON.parse(LS.get('acc')||'null')}catch(x){}if(acc&&!(acc.n&&acc.s&&acc.p&&acc.w))acc=null;if(acc)ID=acc.i;
 var name=LS.get('name'),nick=acc?acc.n:LS.get('nick')||name,A={},P={},card=null,sent='',sentT=0,playing=false,gate='',open_=false,onlyOn=false,peek=null,pend=null,peers=[],seen={},knock=null,mute={},ask=null,left=false;
 function now(){return Math.floor(Date.now()/1000)}
@@ -33,7 +35,7 @@ function push(){if(!name||!card||left||!live()||!synced)return;var o={i:ID,n:nam
 function gText(o){return ['g',o.i,o.n,o.s,o.b,o.c,o.t].join('|')}
 
 function got(t,s){if(t.indexOf(ROOT)!==0)return;t=t.slice(ROOT.length);var o=null;if(s){try{o=JSON.parse(s)}catch(x){return}if(!o||typeof o!=='object')return}
-if(t.slice(0,2)==='g/'){var i=t.slice(2);if(!/^[a-f0-9]{12}$/.test(i)||i===ID)return;if(!o){delete A[i];draw();return}var n=clean(o.n);if(!n||typeof o.c!=='string'||o.c.length>400||!/^[0-9|,_.\-]+$/.test(o.c))return;if(!A[i]&&Object.keys(A).length>400)return;var ts=num(o.t,now()+600);if(A[i]&&A[i].t>ts)return;var put=function(){A[i]={i:i,n:n,s:num(o.s,1e9),b:num(o.b,1e9),c:o.c,t:ts,k:o.k||''};draw();if(peek&&peek.i===i&&A[i].c!==peek.c)show(i)};var own=owner(i);if(own&&o.k!==own.p)return;if(!o.k){put();return}if(typeof o.k!=='string'||typeof o.g!=='string')return;check(o.k,gText({i:i,n:o.n,s:o.s,b:o.b,c:o.c,t:o.t}),o.g).then(function(ok){if(ok)put()});return}
+if(t.slice(0,2)==='g/'){var i=t.slice(2);if(!/^[a-f0-9]{12}$/.test(i)||i===ID||DROP[i])return;if(!o){delete A[i];draw();return}var n=clean(o.n);if(!n||typeof o.c!=='string'||o.c.length>400||!/^[0-9|,_.\-]+$/.test(o.c))return;if(!A[i]&&Object.keys(A).length>400)return;var ts=num(o.t,now()+600);if(A[i]&&A[i].t>ts)return;var put=function(){A[i]={i:i,n:n,s:num(o.s,1e9),b:num(o.b,1e9),c:o.c,t:ts,k:o.k||''};draw();if(peek&&peek.i===i&&A[i].c!==peek.c)show(i)};var own=owner(i);if(own&&o.k!==own.p)return;if(!o.k){put();return}if(typeof o.k!=='string'||typeof o.g!=='string')return;check(o.k,gText({i:i,n:o.n,s:o.s,b:o.b,c:o.c,t:o.t}),o.g).then(function(ok){if(ok)put()});return}
 if(t.slice(0,2)==='a/'){claimed(t.slice(2),o);return}if(t==='s/'+ID){cloudGot(o);return}
 if(!o)return;if(t==='w'){beat();return}
 if(!/^[a-f0-9]{12}$/.test(o.i)||o.i===ID)return;if(t==='p'){var was=on(o.i);P[o.i]=Date.now();if(!was){draw();mark()}return}
@@ -56,10 +58,10 @@ function aText(o){return ['a',o.n,o.i,o.p,o.t,o.e,o.x?1:0].join('|')}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function until(f,ms){return new Promise(function(r){var t=Date.now();(function q(){if(f())r(true);else if(Date.now()-t>ms)r(false);else setTimeout(q,120)})()})}
 function owner(i){for(var k in C)if(C[k].i===i&&!C[k].x)return C[k];return null}
-try{var old=JSON.parse(LS.get('claims')||'{}');for(var ok_ in old)C[ok_]=old[ok_]}catch(x){}var fresh={};
+try{var old=JSON.parse(LS.get('claims')||'{}');for(var ok_ in old)if(!DROP[old[ok_].i])C[ok_]=old[ok_]}catch(x){}var fresh={};
 function keep(){var K=Object.keys(C).sort(function(a,b){return C[b].t-C[a].t}).slice(0,250),o={};K.forEach(function(k){o[k]=C[k]});LS.set('claims',JSON.stringify(o))}
 function claimed(key,o){if(!o||typeof o.n!=='string'||o.n!==clean(o.n)||!/^[a-f0-9]{12}$/.test(o.i)||typeof o.p!=='string'||o.p.length>120||typeof o.e!=='string'||o.e.length>900||typeof o.g!=='string'||!(o.t>0))return;
-Promise.all([nk(o.n),check(o.p,aText(o),o.g)]).then(function(z){if(z[0]!==key||!z[1])return;fresh[key]=1;var cur=C[key];
+Promise.all([nk(o.n),check(o.p,aText(o),o.g)]).then(function(z){if(z[0]!==key||!z[1])return;if(DROP[o.i]){if(C[key]){fresh[key]=1;again(key,C[key])}return}fresh[key]=1;var cur=C[key];
 if(acc&&key===acc.key&&o.p!==acc.p){if(o.x)return;if(claiming&&o.t<=acc.t){C[key]=o;return}again(key,cur);return}
 if(!cur||cur.x||cur.p===o.p&&o.t>=cur.t){if(!cur||cur.p!==o.p||o.t>cur.t){C[key]=o;keep();draw()}}else if(cur.p!==o.p){if(o.x)return;if(o.t<cur.t){C[key]=o;keep();draw()}else again(key,cur)}})}
 // подписанные записи может вернуть на место любой, кто их помнит
@@ -75,6 +77,7 @@ function ready(){link();return until(live,9000).then(function(ok){if(!ok)throw '
 // занять имя; legacy: игрок уже был под этим именем до аккаунтов
 function claim(n,legacy){n=clean(n);if(!n)return Promise.reject('empty');var key,rec,was=acc,oldID=ID;return ready().then(function(){return nk(n)}).then(function(k){key=k;if(acc&&acc.key===key&&acc.n===n)throw 'same';var c=C[key];if(c&&!c.x&&(!acc||c.p!==acc.p))throw 'taken';
 if(!legacy&&Object.keys(A).some(function(i){var a=A[i];return i!==ID&&!a.k&&nz(a.n)===nz(n)&&now()-a.t<2592000}))throw 'taken';
+if(legacy&&Object.keys(A).some(function(i){var a=A[i];return i!==ID&&!a.k&&nz(a.n)===nz(n)&&a.s>(card?card.s:0)&&now()-a.t<2592000}))throw 'taken';
 if(acc)return {i:acc.i,s:acc.s,p:acc.p,w:acc.w};return crypto.subtle.generateKey(SG,true,['sign','verify']).then(function(k){return Promise.all([crypto.subtle.exportKey('raw',k.publicKey),crypto.subtle.exportKey('jwk',k.privateKey)])}).then(function(z){var s='',b=crypto.getRandomValues(new Uint8Array(12));b.forEach(function(x){s+=AB[x%AB.length]});return {i:ID,s:s,p:b64(z[0]),w:z[1]}})}).then(function(a){a.n=n;a.key=key;a.t=Math.max(now(),C[key]?C[key].t+1:0);rec=a;return aes(a.s,a.i).then(function(k){return enc(k,E.encode(JSON.stringify(a.w)))})}).then(function(e){var o={n:n,i:rec.i,p:rec.p,t:rec.t,e:e};var keepAcc=acc;acc=rec;signer=null;claiming=1;return sign(aText(o)).then(function(g){o.g=g;C[key]=o;fresh[key]=1;pub('a/'+key,o,true);return wait(1800)}).then(function(){claiming=0;var c=C[key];if(c.p!==rec.p){acc=keepAcc;signer=null;throw 'taken'}keep();
 if(was&&was.key!==key){var d={n:was.n,i:was.i,p:was.p,t:now()+1,e:'',x:1};sign(aText(d)).then(function(g){d.g=g;C[was.key]=d;keep();pub('a/'+was.key,d,true)})}
 setAcc(rec);if(!was){synced=true;resub()}sentT=0;sent='';push();pushState(true);return rec})})}
@@ -90,7 +93,7 @@ function pushState(force){if(!acc||!synced||!local||!card||!live()||local===last
 function sync(){if(!acc||synced)return Promise.resolve();myT=+LS.get('t')||0;link();return until(live,7000).then(function(ok){return ok&&until(function(){return cloud},3500)}).then(function(){if(synced)return;if(cloud&&cloud.t>myT+5&&cloud.js!==local){if(local)LS.set('backup',local);take();say('Огород загружен из твоего аккаунта')}synced=true;push()})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)pushState(true)});
 // при открытии страницы: свой аккаунт, аккаунт из Телеграма или старое имя
-var boot=dedReady.then(function(){return until(function(){return U&&local},60000)}).then(function(){if(acc){tgSave();return sync()}return tgLoad().then(function(a){if(a&&a.n&&a.s)return login(a.n,a.s,true).then(function(){say('С возвращением, '+acc.n+'!')});if(nick)return claim(nick,true).then(function(){say('Имя '+acc.n+' теперь твоё, его никто не займёт')},function(e){if(e==='taken'){nick='';lost=true;if(playing){ren=true;dedTop();err('Имя уже занял другой игрок. Придумай новое, огород останется.')}}})})}).catch(function(){synced=true});
+var boot=dedReady.then(function(){return until(function(){return U&&local},60000)}).then(function(){if(acc){tgSave();return sync()}return tgLoad().then(function(a){if(a&&a.n&&a.s)return login(a.n,a.s,true).then(function(){say('С возвращением, '+acc.n+'!');return true},function(e){if(e==='none'||e==='bad')return false;throw e})}).then(function(ok){if(!ok&&nick)return claim(nick,true).then(function(){say('Имя '+acc.n+' теперь твоё, его никто не займёт')},function(e){if(e==='taken'){nick='';lost=true;if(playing){ren=true;dedTop();err('Имя уже занял другой игрок. Придумай новое, огород останется.')}}})})}).catch(function(){synced=true});
 var lost=false;
 window.dedAcc=function(){return acc||!!nick};
 window.dedEnter=function(n,rate){rated=!!rate;return claim(n)};window.dedLogin=function(n,c){return login(n,c)};
